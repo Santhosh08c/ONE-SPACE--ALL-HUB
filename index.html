@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONE SPACE | All Apps Hub</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #090b14;
+    color: #f5f5ff;
+    min-height: 100vh;
+}
+
+header {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #242638;
+    background: rgba(12,14,26,0.9);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #9b8cff;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #aaaec2;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 20px 45px;
+    background:
+      radial-gradient(ellipse at 50% 0%, #29205a 0%, transparent 60%);
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid #51458d;
+    border-radius: 30px;
+    color: #c0b5ff;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.1;
+    letter-spacing: -3px;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg,#9d8cff,#64caff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #9da2b8;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.search-box {
+    margin: 35px auto 0;
+    max-width: 540px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 18px 22px;
+    border-radius: 14px;
+    border: 1px solid #34364d;
+    background: #151727;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    transition: .3s;
+}
+
+.search-box input:focus {
+    border-color: #9b8cff;
+    box-shadow: 0 0 25px #7660ff25;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 25px 80px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+}
+
+.section-heading p {
+    color: #858aa3;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.category {
+    border: 1px solid #303249;
+    background: #141626;
+    color: #b9bdd0;
+    padding: 10px 17px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: .25s;
+}
+
+.category:hover,
+.category.active {
+    background: #7864e9;
+    border-color: #7864e9;
+    color: white;
+}
+
+.app-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.app-card {
+    background: linear-gradient(145deg,#171a2d,#111321);
+    border: 1px solid #292c42;
+    border-radius: 17px;
+    padding: 22px;
+    min-height: 170px;
+    position: relative;
+    text-decoration: none;
+    color: white;
+    transition: .3s ease;
+    animation: appear .5s ease both;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.app-card:hover {
+    transform: translateY(-5px);
+    border-color: #8270f3;
+    box-shadow: 0 12px 35px #00000045;
+}
+
+.app-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    background: #242640;
+    margin-bottom: 17px;
+}
+
+.app-card h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.app-card p {
+    color: #9095ab;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.app-category {
+    position: absolute;
+    right: 16px;
+    top: 17px;
+    font-size: 9px;
+    color: #a8a0e9;
+    background: #282442;
+    padding: 5px 8px;
+    border-radius: 20px;
+}
+
+.favorite {
+    position: absolute;
+    right: 17px;
+    bottom: 16px;
+    background: none;
+    border: none;
+    color: #777c94;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.favorite.selected {
+    color: #ffca70;
+}
+
+.empty {
+    display: none;
+    text-align: center;
+    color: #9297ad;
+    padding: 45px;
+    grid-column: 1 / -1;
+}
+
+footer {
+    border-top: 1px solid #242638;
+    padding: 28px;
+    text-align: center;
+    color: #777d95;
+    font-size: 12px;
+}
+
+@media(max-width:850px) {
+    .app-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 0 20px;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero {
+        padding-top: 65px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .app-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 12px;
+    }
+
+    .app-card {
+        padding: 17px;
+        min-height: 165px;
+    }
+}
+
+@media(max-width:360px) {
+    .app-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ONE<span>SPACE.</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#apps">Explore Apps</a>
+        <a href="#favorites">Favorites</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="tag">✦ YOUR DIGITAL WORLD, ONE PLACE</div>
+
+    <h1>Everything you need.<br>
+    <span>One Space.</span></h1>
+
+    <p>
+        Discover your favourite apps, tools and platforms.<br>
+        One simple destination for your digital life.
+    </p>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="search"
+            placeholder="Search apps... Google, ChatGPT, Shopping..."
+            oninput="renderApps()">
+    </div>
+</section>
+
+<main id="apps">
+
+    <div class="section-heading">
+        <div>
+            <h2>Explore Applications</h2>
+            <p>Find the right tool for every moment.</p>
+        </div>
+        <p id="appCount">All apps</p>
+    </div>
+
+    <div class="categories">
+        <button class="category active" onclick="setCategory('All',this)">All Apps</button>
+        <button class="category" onclick="setCategory('AI',this)">AI Tools</button>
+        <button class="category" onclick="setCategory('Social',this)">Social</button>
+        <button class="category" onclick="setCategory('Shopping',this)">Shopping</button>
+        <button class="category" onclick="setCategory('Entertainment',this)">Entertainment</button>
+        <button class="category" onclick="setCategory('Productivity',this)">Productivity</button>
+        <button class="category" onclick="setCategory('Favorites',this)">★ Favorites</button>
+    </div>
+
+    <div class="app-grid" id="appGrid"></div>
+
+</main>
+
+<footer>
+    ONE SPACE © 2026 · Your digital world, beautifully connected.
+</footer>
+
+<script>
+const apps = [
+    {name:"Google",icon:"🔍",category:"Productivity",desc:"Search anything across the web.",url:"https://www.google.com"},
+    {name:"ChatGPT",icon:"🤖",category:"AI",desc:"Ask questions and create with AI.",url:"https://chatgpt.com"},
+    {name:"Google Gemini",icon:"✨",category:"AI",desc:"Explore Google's AI assistant.",url:"https://gemini.google.com"},
+    {name:"Microsoft Copilot",icon:"🪟",category:"AI",desc:"Your AI-powered productivity companion.",url:"https://copilot.microsoft.com"},
+    {name:"Perplexity",icon:"🔎",category:"AI",desc:"Discover answers with AI search.",url:"https://www.perplexity.ai"},
+    {name:"Claude",icon:"🧠",category:"AI",desc:"Think, write and work with AI.",url:"https://claude.ai"},
+    {name:"YouTube",icon:"▶️",category:"Entertainment",desc:"Watch videos and discover creators.",url:"https://www.youtube.com"},
+    {name:"Netflix",icon:"🎬",category:"Entertainment",desc:"Movies, series and entertainment.",url:"https://www.netflix.com"},
+    {name:"Spotify",icon:"🎵",category:"Entertainment",desc:"Music and podcasts in one place.",url:"https://open.spotify.com"},
+    {name:"Instagram",icon:"📸",category:"Social",desc:"Share moments and explore stories.",url:"https://www.instagram.com"},
+    {name:"WhatsApp",icon:"💬",category:"Social",desc:"Chat and connect with people.",url:"https://web.whatsapp.com"},
+    {name:"Facebook",icon:"🌐",category:"Social",desc:"Connect with friends and communities.",url:"https://www.facebook.com"},
+    {name:"Telegram",icon:"✈️",category:"Social",desc:"Fast messaging and communities.",url:"https://web.telegram.org"},
+    {name:"X",icon:"𝕏",category:"Social",desc:"Explore posts and conversations.",url:"https://x.com"},
+    {name:"Amazon",icon:"📦",category:"Shopping",desc:"Shop products across categories.",url:"https://www.amazon.in"},
+    {name:"Flipkart",icon:"🛍️",category:"Shopping",desc:"Discover online shopping deals.",url:"https://www.flipkart.com"},
+    {name:"Instamart",icon:"🛒",category:"Shopping",desc:"Order groceries and daily essentials.",url:"https://www.swiggy.com/instamart"},
+    {name:"Myntra",icon:"👕",category:"Shopping",desc:"Explore fashion and lifestyle.",url:"https://www.myntra.com"},
+    {name:"Google Drive",icon:"☁️",category:"Productivity",desc:"Store and access your files.",url:"https://drive.google.com"},
+    {name:"Gmail",icon:"✉️",category:"Productivity",desc:"Manage your email inbox.",url:"https://mail.google.com"},
+    {name:"Google Docs",icon:"📄",category:"Productivity",desc:"Create and edit documents.",url:"https://docs.google.com"},
+    {name:"Canva",icon:"🎨",category:"Productivity",desc:"Design presentations and graphics.",url:"https://www.canva.com"},
+    {name:"Notion",icon:"📝",category:"Productivity",desc:"Organise notes, tasks and projects.",url:"https://www.notion.so"},
+    {name:"GitHub",icon:"💻",category:"Productivity",desc:"Build and manage software projects.",url:"https://github.com"}
+];
+
+let selectedCategory = "All";
+let favorites = JSON.parse(localStorage.getItem("oneSpaceFavorites") || "[]");
+
+function setCategory(category,button) {
+    selectedCategory = category;
+
+    document.querySelectorAll(".category").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    renderApps();
+}
+
+function toggleFavorite(name,event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if(favorites.includes(name)) {
+        favorites = favorites.filter(item => item !== name);
+    } else {
+        favorites.push(name);
+    }
+
+    localStorage.setItem("oneSpaceFavorites",JSON.stringify(favorites));
+    renderApps();
+}
+
+function renderApps() {
+    const search = document.getElementById("search").value.toLowerCase();
+    const grid = document.getElementById("appGrid");
+
+    grid.innerHTML = "";
+
+    const filtered = apps.filter(app => {
+        const matchesSearch =
+            app.name.toLowerCase().includes(search) ||
+            app.desc.toLowerCase().includes(search) ||
+            app.category.toLowerCase().includes(search);
+
+        const matchesCategory =
+            selectedCategory === "All" ||
+            (selectedCategory === "Favorites"
+                ? favorites.includes(app.name)
+                : app.category === selectedCategory);
+
+        return matchesSearch && matchesCategory;
+    });
+
+    document.getElementById("appCount").textContent =
+        filtered.length + " applications";
+
+    if(filtered.length === 0) {
+        grid.innerHTML = '<div class="empty" style="display:block">No apps found. Try another search.</div>';
+        return;
+    }
+
+    filtered.forEach(app => {
+        const card = document.createElement("a");
+        card.className = "app-card";
+        card.href = app.url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+
+        const isFavorite = favorites.includes(app.name);
+
+        card.innerHTML = `
+            <span class="app-category">${app.category}</span>
+            <div class="app-icon">${app.icon}</div>
+            <h3>${app.name}</h3>
+            <p>${app.desc}</p>
+            <button class="favorite ${isFavorite ? "selected" : ""}"
+                aria-label="Toggle favorite"
+                title="Add to favorites">
+                ${isFavorite ? "★" : "☆"}
+            </button>
+        `;
+
+        card.querySelector(".favorite").addEventListener("click",event => {
+            toggleFavorite(app.name,event);
+        });
+
+        grid.appendChild(card);
+    });
+}
+
+renderApps();
+</script>
+
+</body>
+</html>
